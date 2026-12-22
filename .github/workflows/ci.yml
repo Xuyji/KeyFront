@@ -1,0 +1,27 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test and package
+        run: mvn -B verify
+      - name: The packaged jar runs the demo
+        # The demo prints results without failing on a wrong one, so check the key lines.
+        run: |
+          java -jar target/keyfront-1.0.0.jar demo > demo.txt
+          cat demo.txt
+          for want in "matches the original" "HTTP 401 replayed_request" "HTTP 401 token_not_bound" "HTTP 401 device_revoked"; do
+            grep -qF "$want" demo.txt || { echo "missing from the demo: $want"; exit 1; }
+          done

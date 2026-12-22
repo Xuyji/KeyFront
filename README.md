@@ -1,5 +1,7 @@
 # Keyfront: a multi-DRM license and device-trust service
 
+[![CI](https://github.com/Xuyji/KeyFront/actions/workflows/ci.yml/badge.svg)](https://github.com/Xuyji/KeyFront/actions/workflows/ci.yml)
+
 Keyfront is the backend that decides whether a device may play a piece of protected media, and if
 it may, delivers the content keys in a form only that device can use. It covers what a streaming
 service's DRM team owns:
@@ -150,4 +152,3 @@ The request path is stateless except for two pieces of state:
 After that, instances scale horizontally behind a load balancer. Entitlements are read-mostly and
 can come from regional read replicas. KEK unwrap goes to a regional HSM, with a short-lived
 in-memory cache of unwrapped content keys if the HSM round trip dominates.
-"# KeyFront" 
